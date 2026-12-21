@@ -28,7 +28,7 @@ function Shell() {
   useEffect(() => { if (me) { const f = () => api.get("/notifications/count").then((r) => setUnread(r.unread)).catch(() => {}); f(); const i = setInterval(f, 60000); return () => clearInterval(i); } }, [me, path]);
   if (loading) return <main><p className="muted">{t("common.loading")}</p></main>;
   const lang = <select aria-label={t("common.language")} value={getLang()} onChange={(e) => setLang(e.target.value as any)}>{LANGS.map((l) => <option key={l.code} value={l.code}>{l.label}</option>)}</select>;
-  if (!me) return <><header className="top"><a className="brand" href="#/">KrishiMitra</a>{lang}</header><main><Auth /></main></>;
+  if (!me) return <><header className="top"><a className="brand" href="#/">KrushiMitra</a>{lang}</header><main><Auth /></main></>;
   const farmer = me.role === "FARMER";
   const nav = farmer ? FARMER_NAV : PORTAL_NAV[me.role] || [];
   const label = (s: string) => (s.includes(".") ? t(s) : s);
@@ -46,7 +46,7 @@ function Shell() {
     first === "/expert" ? <ExpertPortal /> : first === "/supplier" ? <Supplier /> : first === "/delivery" ? <Delivery /> : first === "/soil-center" ? <SoilCenterPortal /> : ["/admin", "/district"].includes(first) ? <Admin me={me} /> :
     ["/finance", "/developer", "/founder"].includes(first) ? <Executive me={me} /> : first === "/wallet" ? <Wallet /> : first === "/support" ? <Support /> : first === "/community" ? <Community /> : first === "/alerts" ? <Alerts /> : first === "/settings" ? <Settings me={me} /> : <h1>Page not found</h1>);
   return <>
-    <header className="top"><a className="brand" href={"#" + home}>KrishiMitra</a>{lang}
+    <header className="top"><a className="brand" href={"#" + home}>KrushiMitra</a>{lang}
       <Link to="/alerts" className="btn">🔔 {unread > 0 ? unread : ""}</Link><Link to="/settings" className="btn">{me.full_name.split(" ")[0]}</Link><button onClick={logout}>{t("common.logout")}</button></header>
     <nav className="menu" aria-label="Main">{nav.map(([to, l]) => <Link key={to} to={to} className={(to === "/" ? p === "/" : p.startsWith(to)) ? "on" : ""}>{label(l)}</Link>)}</nav>
     <main>{page}</main></>;
