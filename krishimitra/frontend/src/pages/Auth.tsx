@@ -34,7 +34,7 @@ export default function Auth() {
 
   return (
     <div className="auth card">
-      <h1>KrishiMitra</h1>
+      <h1>KrushiMitra</h1>
       {(mode === "login" || mode === "otp") && <>
         <Field label={t("auth.mobile")}><input value={id} onChange={(e) => setId(val(e))} autoComplete="username" inputMode="email" /></Field>
         {mode === "login" ? <Field label={t("auth.password")}><input type="password" value={pw} onChange={(e) => setPw(val(e))} autoComplete="current-password" /></Field>
